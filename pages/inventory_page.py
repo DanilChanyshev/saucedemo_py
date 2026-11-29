@@ -2,11 +2,11 @@ import allure
 from selenium.webdriver.common.by import By
 
 from models.product import Product
-from pages.base_page import BasePage
 from pages.cart_page import CartPage
+from pages.header_container_page import ContainerPage
 
 
-class InventoryPage(BasePage):
+class InventoryPage(ContainerPage):
 
     def __init__(self, driver):
         super().__init__(driver)

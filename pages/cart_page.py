@@ -1,10 +1,11 @@
 import allure
 from selenium.webdriver.common.by import By
 
-from pages.base_page import BasePage
+from pages.checkout_page import CheckoutPage
+from pages.header_container_page import ContainerPage
 
 
-class CartPage(BasePage):
+class CartPage(ContainerPage):
 
     def __init__(self, driver, product=None):
         super().__init__(driver)
@@ -13,10 +14,12 @@ class CartPage(BasePage):
     @property
     def __title(self):
         return self.xpath("//span[@data-test = 'title']")
-
     @property
     def __cart_items(self):
         return self.lcss(".cart_item_label")
+    @property
+    def __checkout_btn(self):
+        return self.css("#checkout")
 
     @allure.step("Открыть страницу 'Your Cart'")
     def open_page(self):
@@ -45,3 +48,8 @@ class CartPage(BasePage):
         assert price == self.product.price, \
             f"Цена товара не сходится:\nActual: {price}\nExpected: {self.product.price}"
         return self
+
+    @allure.step("Нажать на кнопку 'checkout'")
+    def click_checkout(self):
+        self.__checkout_btn.click()
+        return CheckoutPage(self.driver).check_open_page()

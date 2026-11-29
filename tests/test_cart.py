@@ -5,12 +5,9 @@ from test_data.users import Users
 
 class TestCart:
 
-    @allure.parent_suite("SauceDemo")
-    @allure.suite("Корзина")
     @allure.epic("SauceDemo")
     @allure.feature("Добавление товара в корзину")
     @allure.title("Добавление товара в корзину")
-    @allure.description("Авторизация. Добавление товара. Проверка добавленного товара в корзину")
     @allure.story("Добавление товара в корзину")
     @allure.tag("UI")
     def test_cart(self, setup_driver, auth_page):
